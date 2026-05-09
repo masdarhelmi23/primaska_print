@@ -1,9 +1,17 @@
-2026/04/09-20:49:48.436 4aec Reusing MANIFEST E:\SKRIPSI\program\wa-gateway\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
-2026/04/09-20:49:48.456 4aec Recovering log #35
-2026/04/09-20:49:48.537 4aec Reusing old log E:\SKRIPSI\program\wa-gateway\.wwebjs_auth\session\Default\Local Storage\leveldb/000035.log 
-2026/04/09-20:53:02.026 40ec Level-0 table #39: started
-2026/04/09-20:53:02.276 40ec Level-0 table #39: 16558 bytes OK
-2026/04/09-20:53:02.789 40ec Delete type=0 #35
-2026/04/09-22:21:03.074 4aec Level-0 table #41: started
-2026/04/09-22:21:03.321 4aec Level-0 table #41: 11213 bytes OK
-2026/04/09-22:21:03.489 4aec Delete type=0 #38
+2026/04/28-12:11:02.648 4064 Reusing MANIFEST E:\SKRIPSI\program\wa-gateway\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
+2026/04/28-12:11:02.675 4064 Recovering log #40
+2026/04/28-12:11:02.676 4064 Level-0 table #43: started
+2026/04/28-12:11:02.863 4064 Level-0 table #43: 16804 bytes OK
+2026/04/28-12:11:02.923 4064 Delete type=0 #40
+2026/04/28-12:11:02.929 2774 Compacting 4@0 + 1@1 files
+2026/04/28-12:11:03.041 2774 Generated table #45@0: 219 keys, 9176 bytes
+2026/04/28-12:11:03.041 2774 Compacted 4@0 + 1@1 files => 9176 bytes
+2026/04/28-12:11:03.081 2774 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/04/28-12:11:03.086 2774 Delete type=2 #33
+2026/04/28-12:11:03.087 2774 Delete type=2 #36
+2026/04/28-12:11:03.087 2774 Delete type=2 #39
+2026/04/28-12:11:03.088 2774 Delete type=2 #41
+2026/04/28-12:11:03.089 2774 Delete type=2 #43
+2026/04/28-12:48:20.242 2774 Level-0 table #47: started
+2026/04/28-12:48:20.294 2774 Level-0 table #47: 16909 bytes OK
+2026/04/28-12:48:20.328 2774 Delete type=0 #44
