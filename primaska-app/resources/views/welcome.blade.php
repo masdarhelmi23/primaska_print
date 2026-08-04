@@ -7,91 +7,184 @@
     <link rel="icon" type="image/png" href="{{ asset('img/primaska.png') }}">
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; line-height: 1.2; }
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #004bb5;
+            --accent: #05abd4;
+        }
+
+        /* --- BACKGROUND SESUAI GAMBAR --- */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            /* Gradasi biru muda ke ungu/putih pucat seperti di gambar */
+            background: linear-gradient(135deg, #d6efff 0%, #e8eaf6 100%);
+            background-attachment: fixed;
+            line-height: 1.5;
+            color: #2b3440;
+            min-height: 100vh;
+        }
         
         /* --- HERO SECTION --- */
         .hero-section { 
-            background: linear-gradient(135deg, #0d6efd 0%, #003d99 100%); 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); 
             color: white; 
-            padding: 140px 0 70px 0; 
-            border-radius: 0 0 40px 40px; 
+            padding: 150px 0 90px 0; 
+            border-radius: 0 0 50px 50px; 
             position: relative;
+            box-shadow: 0 10px 30px rgba(13, 110, 253, 0.2);
+            overflow: hidden;
         }
+
+        .hero-section::before, .hero-section::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .hero-section::before { width: 300px; height: 300px; top: -50px; left: -100px; }
+        .hero-section::after { width: 400px; height: 400px; bottom: -150px; right: -100px; }
 
         /* --- LOGO TERPUSAT --- */
         .logo-container {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            top: 30px;
+            top: 40px;
             z-index: 1100;
             width: auto;
         }
         .logo-wrapper {
-            background: #ffffff; 
-            padding: 15px 35px;
-            border-radius: 25px; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 12px 30px;
+            border-radius: 100px; 
             display: flex;
             align-items: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
-            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+            /* Outline diperjelas */
+            border: 1px solid rgba(13, 110, 253, 0.3);
             white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .logo-wrapper:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
         .logo-box {
-            border: 4px solid #05abd4; 
-            padding: 8px;
-            border-radius: 18px;
-            margin-right: 22px;
+            border: 3px solid var(--accent); 
+            padding: 6px;
+            border-radius: 50%;
+            margin-right: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: #fff;
         }
-        .logo-img { height: 65px; width: auto; }
+        .logo-img { height: 50px; width: 50px; object-fit: contain; }
         
         .brand-text-group {
             display: flex;
             flex-direction: column;
             text-align: left;
-            line-height: 0.85;
+            line-height: 1;
         }
         .brand-main {
-            font-size: 2.8rem;
+            font-size: 2.2rem;
             font-weight: 900;
-            color: #000000;
-            letter-spacing: -1.5px;
+            color: #1e293b;
+            letter-spacing: -1px;
             margin: 0;
             text-transform: uppercase;
         }
         .brand-sub {
-            font-size: 1.3rem;
+            font-size: 1rem;
             font-weight: 700;
-            color: #333;
-            letter-spacing: 2.5px;
+            color: var(--primary);
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin-top: 5px;
+            margin-top: 3px;
         }
 
         /* --- TRACKING BOX --- */
         .tracking-box { 
-            background: white; 
-            border-radius: 20px; 
-            padding: 35px; 
-            margin-top: -55px; 
-            box-shadow: 0 12px 35px rgba(0,0,0,0.12); 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(15px);
+            border-radius: 24px; 
+            padding: 40px; 
+            margin-top: -65px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08); 
             position: relative;
             z-index: 10;
+            /* Outline diperjelas agak biru terang */
+            border: 2px solid rgba(13, 110, 253, 0.2);
         }
 
-        /* --- KOTAK PROMO (Dibuat Rounded-4 agar tidak lancip) --- */
-        .card-promo { border: none; border-radius: 25px; transition: 0.3s; overflow: hidden; }
-        .card-promo:hover { transform: translateY(-5px); }
-        .section-title { font-weight: 800; color: #212529; margin-bottom: 30px; position: relative; }
-        .section-title::after { content: ''; width: 50px; height: 4px; background: #0d6efd; position: absolute; bottom: -10px; left: 0; }
-        .table-price { font-size: 14px; line-height: 1.5; vertical-align: middle; }
+        .tracking-input {
+            background: #ffffff !important;
+            /* Garis input dipertebal dan diperjelas */
+            border: 2px solid #a0aec0 !important;
+            box-shadow: none !important;
+            transition: all 0.3s ease;
+        }
+        .tracking-input:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15) !important;
+        }
+
+        /* --- SECTION TITLE --- */
+        .section-title { 
+            font-weight: 800; 
+            color: #1e293b; 
+            margin-bottom: 35px; 
+            position: relative; 
+            display: inline-block;
+        }
+        .section-title::after { 
+            content: ''; 
+            width: 60%; 
+            height: 4px; 
+            background: var(--primary); 
+            position: absolute; 
+            bottom: -10px; 
+            left: 0; 
+            border-radius: 50px;
+        }
+
+        /* --- KOTAK PROMO --- */
+        .card-promo { 
+            /* Outline kartu diperjelas agar tidak samar */
+            border: 1px solid rgba(13, 110, 253, 0.2); 
+            border-radius: 24px; 
+            transition: all 0.4s ease; 
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .card-promo:hover { 
+            transform: translateY(-8px); 
+            background: rgba(255, 255, 255, 1);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(13,110,253,0.1) !important; 
+        }
+
+        /* --- DAFTAR HARGA --- */
+        .table-price-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            /* Outline pembungkus tabel diperjelas */
+            border: 1px solid rgba(13, 110, 253, 0.2);
+        }
+        .table-price { font-size: 15px; margin: 0; }
+        .table-price th { background-color: #1e293b !important; color: white !important; font-weight: 700; border: none; }
+        .table-price th:first-child { border-top-left-radius: 16px; }
+        .table-price th:last-child { border-top-right-radius: 16px; }
+        .table-price td { border-bottom: 1px solid #e2e8f0; border-top: none; border-left: none; border-right: none; vertical-align: middle; }
+        .table-price tr:last-child td { border-bottom: none; }
 
         /* --- GALERI FOTO --- */
         .img-gallery {
@@ -99,26 +192,34 @@
             height: 250px;
             object-fit: cover;
             border-radius: 20px;
-            transition: 0.4s;
+            transition: all 0.4s ease;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            /* Outline bingkai foto diperjelas */
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
         }
         .img-gallery:hover {
-            transform: scale(1.03);
-            filter: brightness(0.9);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: scale(1.03) translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(13, 110, 253, 0.15);
         }
 
         /* Map Styling */
-        .map-container { border-radius: 25px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 5px solid white; }
+        .map-container { 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06); 
+            /* Border map diperjelas */
+            border: 4px solid rgba(255, 255, 255, 0.9); 
+        }
 
         /* Floating WA */
         .wa-container { position: fixed; bottom: 30px; right: 30px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .floating-wa { width: 60px; height: 60px; background-color: #25d366; color: #FFF; border-radius: 50px; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 2px 2px 15px rgba(0,0,0,0.3); text-decoration: none; transition: all 0.3s ease; position: relative; }
-        .floating-wa:hover { background-color: #128c7e; transform: scale(1.1); color: #FFF; }
-        .wa-text { background: #ffffff; color: #25d366; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.1); white-space: nowrap; border: 1px solid #25d366; text-transform: uppercase; }
+        .floating-wa { width: 65px; height: 65px; background-color: #25d366; color: #FFF; border-radius: 50px; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); text-decoration: none; transition: all 0.3s ease; position: relative; }
+        .floating-wa:hover { background-color: #128c7e; transform: scale(1.1) rotate(5deg); color: #FFF; }
+        .wa-text { background: #ffffff; color: #128c7e; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; box-shadow: 0 5px 15px rgba(0,0,0,0.1); white-space: nowrap; border: 1px solid rgba(37, 211, 102, 0.3); text-transform: uppercase; }
         .floating-wa::before { content: ''; position: absolute; width: 100%; height: 100%; background-color: #25d366; border-radius: 50px; z-index: -1; animation: pulse-wa 2s infinite; }
-        @keyframes pulse-wa { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.6); opacity: 0; } }
+        @keyframes pulse-wa { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
     </style>
 </head>
 <body>
@@ -128,14 +229,17 @@
     $banners = \App\Models\Banner::latest()->get();
 @endphp
 
+<!-- Modal Error -->
 <div class="modal fade" id="idNotFoundModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 25px;">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 28px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border: 2px solid rgba(220, 53, 69, 0.2);">
             <div class="modal-body text-center p-5">
-                <i class="bi bi-search text-danger mb-3" style="font-size: 3.5rem;"></i>
-                <h4 class="fw-bold mb-2">ID TIDAK DITEMUKAN</h4>
+                <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-4 mb-4">
+                    <i class="bi bi-search text-danger" style="font-size: 3.5rem;"></i>
+                </div>
+                <h4 class="fw-bold mb-2 text-dark">ID TIDAK DITEMUKAN</h4>
                 <p class="text-muted mb-4">Mohon maaf, ID Pesanan yang Anda masukkan salah atau belum terdaftar di sistem kami.</p>
-                <button type="button" class="btn btn-danger btn-lg w-100 rounded-pill fw-bold" data-bs-dismiss="modal">OKE, SAYA CEK LAGI</button>
+                <button type="button" class="btn btn-danger btn-lg w-100 rounded-pill fw-bold shadow-sm" data-bs-dismiss="modal">OKE, SAYA CEK LAGI</button>
             </div>
         </div>
     </div>
@@ -156,56 +260,59 @@
         </a>
     </div>
 
-    <div class="container py-5 mt-5">
-        <h1 class="display-4 fw-bold mt-4">{{ $settings['promo_title'] ?? 'Cetak MMT & Stiker Berkualitas' }}</h1>
-        <p class="lead opacity-75">{{ $settings['promo_subtitle'] ?? 'Solusi percetakan digital profesional untuk segala kebutuhan promosi Anda.' }}</p>
+    <div class="container py-5 mt-5 position-relative" style="z-index: 5;">
+        <h1 class="display-4 fw-black mt-4" style="font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.1);">{{ $settings['promo_title'] ?? 'Cetak MMT & Stiker Berkualitas' }}</h1>
+        <p class="lead opacity-100 fw-medium mt-3 px-md-5" style="color: #e0f2fe;">{{ $settings['promo_subtitle'] ?? 'Solusi percetakan digital profesional untuk segala kebutuhan promosi Anda.' }}</p>
     </div>
 </section>
 
 <div class="container mb-5">
     <div class="row justify-content-center">
-        <div class="col-md-8 tracking-box">
-            <h5 class="fw-bold mb-3 text-center">🔍 Cek Status Pesanan dan Pembayaran</h5>
-            <form action="{{ route('order.check') }}" method="GET" class="row g-2">
-                <div class="col-8 col-md-9">
-                    <input type="text" name="order_id" class="form-control form-control-lg border-2 rounded-pill px-4" placeholder="Masukkan ID Pesanan..." required>
+        <div class="col-md-8 col-lg-7 tracking-box">
+            <h5 class="fw-bold mb-4 text-center text-dark"><i class="bi bi-box-seam text-primary me-2"></i> Cek Status Pesanan Anda</h5>
+            <form action="{{ route('order.check') }}" method="GET" class="row g-3">
+                <div class="col-sm-8">
+                    <input type="text" name="order_id" class="form-control form-control-lg tracking-input rounded-pill px-4" placeholder="Masukkan ID Pesanan..." required>
                 </div>
-                <div class="col-4 col-md-3">
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm rounded-pill">Lacak</button>
+                <div class="col-sm-4">
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm rounded-pill d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-search"></i> Lacak
+                    </button>
                 </div>
             </form>
-            <small class="text-muted d-block mt-2 text-center">*Gunakan ID yang Anda terima melalui WhatsApp.</small>
+            <small class="text-muted d-block mt-3 text-center fw-medium">*Gunakan ID yang Anda terima melalui WhatsApp admin kami.</small>
         </div>
     </div>
 </div>
 
-<div class="container my-5">
+<div class="container my-5 pt-3">
     <h3 class="section-title">Promo & Layanan Unggulan</h3>
-    <div class="row g-4 text-center">
+    <div class="row g-4 text-center mt-2">
         <div class="col-md-4">
-            <div class="card card-promo shadow-sm h-100 border-0 bg-white">
+            <div class="card card-promo shadow-sm h-100 p-2">
                 <div class="card-body py-4">
-                    
-                    <h5 class="fw-bold">{{ $settings['service_1_title'] ?? 'Cetak MMT' }}</h5>
-                    <p class="text-muted small px-2">{{ $settings['service_1_desc'] ?? 'Sehari jadi dan harga bersahabat mulai Rp 20.000/m².' }}</p>
+                    <div class="mb-3"><i class="bi bi-image text-primary" style="font-size: 2.5rem;"></i></div>
+                    <h5 class="fw-bold text-dark">{{ $settings['service_1_title'] ?? 'Cetak MMT' }}</h5>
+                    <p class="text-muted small px-2 mb-0">{{ $settings['service_1_desc'] ?? 'Sehari jadi dan harga bersahabat mulai Rp 20.000/m².' }}</p>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card card-promo shadow-sm h-100 border-0 bg-white border-primary border-top border-4">
+            <div class="card card-promo shadow-sm h-100 p-2" style="border: 2px solid var(--primary);">
+                <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-primary px-3 py-2 fw-bold shadow-sm">TERLARIS</div>
                 <div class="card-body py-4">
-                    
+                    <div class="mb-3"><i class="bi bi-sticky text-primary" style="font-size: 2.5rem;"></i></div>
                     <h5 class="fw-bold text-primary">{{ $settings['service_2_title'] ?? 'Aneka Stiker' }}</h5>
-                    <p class="text-muted small px-2">{{ $settings['service_2_desc'] ?? 'Tersedia bahan Vinyl, Transparan, hingga Hologram mulai Rp 8.000.' }}</p>
+                    <p class="text-muted small px-2 mb-0">{{ $settings['service_2_desc'] ?? 'Tersedia bahan Vinyl, Transparan, hingga Hologram mulai Rp 8.000.' }}</p>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card card-promo shadow-sm h-100 border-0 bg-white">
+            <div class="card card-promo shadow-sm h-100 p-2">
                 <div class="card-body py-4">
-                    
-                    <h5 class="fw-bold">{{ $settings['service_3_title'] ?? 'Ivory A3+' }}</h5>
-                    <p class="text-muted small px-2">{{ $settings['service_3_desc'] ?? 'Print Kertas Ivory A3+ tebal hanya Rp 5.000/lbr.' }}</p>
+                    <div class="mb-3"><i class="bi bi-printer text-primary" style="font-size: 2.5rem;"></i></div>
+                    <h5 class="fw-bold text-dark">{{ $settings['service_3_title'] ?? 'Ivory A3+' }}</h5>
+                    <p class="text-muted small px-2 mb-0">{{ $settings['service_3_desc'] ?? 'Print Kertas Ivory A3+ tebal hanya Rp 5.000/lbr.' }}</p>
                 </div>
             </div>
         </div>
@@ -213,63 +320,73 @@
 </div>
 
 <div class="container my-5 py-4">
-    <div class="row">
-        <div class="col-md-7 mb-4">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7">
             <h3 class="section-title">Daftar Harga Terbaru</h3>
-            <div class="table-responsive shadow-sm rounded-4 mb-4">
-                <table class="table table-bordered table-price bg-white mb-0 text-center">
-                    <thead class="table-dark">
-                        <tr>
-                            <th class="py-3">Produk / Layanan</th>
-                            <th class="py-3">Satuan</th>
-                            <th class="py-3">Harga</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($categories as $category)
-                        <tr class="{{ str_contains(strtolower($category->name), 'ivory') ? 'bg-light' : '' }}">
-                            <td class="py-3 fw-bold text-start ps-4">{{ $category->name }}</td>
-                            <td class="py-3 text-muted">{{ $category->unit }}</td>
-                            <td class="py-3 fw-bold {{ str_contains(strtolower($category->name), 'ivory') ? 'text-primary' : '' }}">
-                                Rp {{ number_format($category->price, 0, ',', '.') }}
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="table-price-wrapper mt-4">
+                <div class="table-responsive">
+                    <table class="table table-hover table-price mb-0 text-center">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 text-start">Produk / Layanan</th>
+                                <th class="py-3">Satuan</th>
+                                <th class="py-3 px-4">Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($categories as $category)
+                            <tr class="{{ str_contains(strtolower($category->name), 'ivory') ? 'bg-light' : '' }}">
+                                <td class="py-3 fw-bold text-start ps-4 text-dark">{{ $category->name }}</td>
+                                <td class="py-3 text-muted fw-medium">{{ $category->unit }}</td>
+                                <td class="py-3 fw-bold {{ str_contains(strtolower($category->name), 'ivory') ? 'text-primary' : 'text-dark' }} pe-4">
+                                    Rp {{ number_format($category->price, 0, ',', '.') }}
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
-        <div class="col-md-5 text-center d-flex flex-column justify-content-center">
-            <div class="card border-0 bg-white p-5 shadow rounded-4">
-                <h4 class="fw-bold mb-4">Siap Cetak?</h4>
-                <p class="text-muted mb-4 small">Pesan dari rumah melalui sistem online kami. Ambil saat sudah jadi, lebih hemat waktu!</p>
-                <a href="{{ route('order.online_page') }}" class="btn btn-primary btn-lg w-100 mb-3 fw-bold shadow-sm py-3 rounded-pill">
-                    🛒 Pesan Online Sekarang
+        <div class="col-lg-5 text-center">
+            <div class="card border-0 p-5 shadow-lg rounded-4 text-white" style="background: linear-gradient(135deg, var(--primary) 0%, #05abd4 100%);">
+                <div class="bg-white rounded-circle d-inline-flex p-3 mx-auto mb-4 text-primary shadow">
+                    <i class="bi bi-cart-check-fill fs-1"></i>
+                </div>
+                <h4 class="fw-bold mb-3 text-white">Siap Untuk Cetak?</h4>
+                <p class="mb-4 small opacity-75 fw-medium">Pesan dari rumah melalui sistem online kami. Upload desain, bayar, dan ambil saat barang sudah jadi. Lebih praktis dan hemat waktu!</p>
+                <a href="{{ route('order.online_page') }}" class="btn btn-light text-primary btn-lg w-100 fw-bold shadow py-3 rounded-pill">
+                    PESAN ONLINE SEKARANG
                 </a>
             </div>
         </div>
     </div>
 </div>
 
-<div class="container my-5">
+<div class="container my-5 pt-3">
     <h3 class="section-title">Galeri Hasil Cetak</h3>
-    <div class="row g-3 mt-4">
+    <div class="row g-4 mt-2">
         @forelse($banners as $banner)
             <div class="col-md-4 col-6">
                 <img src="{{ asset('uploads/banners/' . $banner->image_path) }}" 
-                     class="img-gallery shadow-sm" 
+                     class="img-gallery" 
                      alt="{{ $banner->title }}"
                      title="{{ $banner->title }}">
             </div>
         @empty
-            <div class="col-12 text-center py-4 text-muted small">Belum ada foto galeri.</div>
+            <div class="col-12 text-center py-5">
+                <div class="bg-white p-4 rounded-4 shadow-sm d-inline-block border">
+                    <i class="bi bi-images text-muted fs-1 mb-2"></i>
+                    <p class="text-muted small fw-medium mb-0">Belum ada foto galeri untuk saat ini.</p>
+                </div>
+            </div>
         @endforelse
     </div>
 </div>
 
-<div class="container my-5">
-    <h3 class="section-title">Lokasi Workshop</h3>
+<div class="container my-5 py-4">
+    <h3 class="section-title text-center d-block mx-auto mb-5">Lokasi Workshop Kami</h3>
     <div class="map-container">
         <iframe 
              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.531468917495!2d110.51322207500108!3d-7.406274992603848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a7b1f78a6e119%3A0x5dd9cd1da642548e!2sPrimaska%20Digital%20Printing!5e0!3m2!1sid!2sid!4v1771593279319!5m2!1sid!2sid" 
@@ -278,17 +395,21 @@
     </div>
 </div>
 
+<!-- Tombol WhatsApp Mengambang -->
 <div class="wa-container">
     <a href="https://wa.me/{{ $settings['wa_number'] ?? '628123456789' }}?text=halo%20kak,%20saya%20mau%20konsultasi%20desain%0A" class="floating-wa" target="_blank">
         <i class="bi bi-whatsapp"></i>
     </a>
-    <div class="wa-text">Konsultasi Desain dan Pesan</div>
+    <div class="wa-text">Konsultasi & Pesan</div>
 </div>
 
-<footer class="bg-dark text-white py-5 mt-5 border-top border-primary border-4">
+<footer class="bg-dark text-white py-5 mt-5" style="border-top: 5px solid var(--primary);">
     <div class="container text-center">
+        <div class="mb-3">
+            <img src="{{ asset('img/primaska.png') }}" alt="Primaska" height="40" class="opacity-75" style="filter: grayscale(1) brightness(2);">
+        </div>
         <a href="{{ route('admin.index') }}" class="text-secondary text-decoration-none">
-            <p class="mb-0 small">© 2026 Primaska Digital Printing. Terpercaya & Berkualitas.</p>
+            <p class="mb-0 small fw-medium">© 2026 Primaska Digital Printing. Terpercaya & Berkualitas.</p>
         </a>
     </div>
 </footer>

@@ -7,19 +7,19 @@
             <h3 class="fw-bold text-dark m-0">Input Order Manual</h3>
             <p class="text-muted small m-0">Kategori dinamis & Perhitungan otomatis (Min. 1m² untuk MMT).</p>
         </div>
-        <a href="{{ route('admin.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 shadow-sm">
+        <a href="{{ route('admin.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 shadow-sm border fw-bold">
             <i class="bi bi-arrow-left me-1"></i> Daftar Order
         </a>
     </div>
 
     @if(session('success'))
-        <div class="alert alert-success d-flex justify-content-between align-items-center shadow-sm border-0 rounded-4 mb-4 p-3">
+        <div class="alert alert-success d-flex justify-content-between align-items-center shadow-sm border border-success rounded-4 mb-4 p-3 bg-success bg-opacity-10">
             <div>
-                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
-                <strong>{{ session('success') }}</strong> 
-                <span class="ms-2">ID: <span class="badge bg-dark px-3 py-2">{{ session('id_copy') }}</span></span>
+                <i class="bi bi-check-circle-fill me-2 fs-5 text-success"></i>
+                <strong class="text-success">{{ session('success') }}</strong> 
+                <span class="ms-2 fw-bold text-dark">ID: <span class="badge bg-success px-3 py-2 border border-success">{{ session('id_copy') }}</span></span>
             </div>
-            <button class="btn btn-sm btn-light border-0 shadow-sm fw-bold" onclick="copyToClipboard('{{ session('id_copy') }}')">
+            <button class="btn btn-sm btn-light border shadow-sm fw-bold border-success text-success" onclick="copyToClipboard('{{ session('id_copy') }}')">
                 <i class="bi bi-clipboard-plus me-1"></i> Salin ID
             </button>
         </div>
@@ -29,20 +29,20 @@
         @csrf
         <div class="row g-4">
             <div class="col-12">
-                <div class="card border-0 shadow-sm rounded-4 p-4">
-                    <h6 class="fw-bold mb-3 text-primary text-uppercase" style="letter-spacing: 1px;">Identitas Pelanggan</h6>
+                <div class="card border border-primary shadow-sm rounded-4 p-4 border-opacity-25" style="border-left-width: 4px !important;">
+                    <h6 class="fw-bold mb-4 text-primary text-uppercase border-bottom pb-2 border-primary border-opacity-25" style="letter-spacing: 1px;"><i class="bi bi-person-lines-fill me-2"></i>Identitas Pelanggan</h6>
                     <div class="row g-3">
                         <div class="col-md-3">
-                            <label class="form-label text-muted small fw-bold">NAMA LENGKAP</label>
-                            <input type="text" name="name" class="form-control border-0 bg-light py-2" placeholder="Input Nama..." required>
+                            <label class="form-label text-dark small fw-bold">NAMA LENGKAP</label>
+                            <input type="text" name="name" class="form-control border bg-light py-2 fw-medium outline-input" placeholder="Input Nama..." required>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label text-muted small fw-bold">NO. WHATSAPP</label>
-                            <input type="text" name="whatsapp" class="form-control border-0 bg-light py-2" placeholder="08..." required>
+                            <label class="form-label text-dark small fw-bold">NO. WHATSAPP</label>
+                            <input type="text" name="whatsapp" class="form-control border bg-light py-2 fw-medium outline-input" placeholder="08..." required>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label text-muted small fw-bold">TIPE PELANGGAN</label>
-                            <select name="customer_type" id="customer_type" class="form-select border-0 bg-light py-2 fw-bold" onchange="calculateAll()">
+                            <label class="form-label text-dark small fw-bold">TIPE PELANGGAN</label>
+                            <select name="customer_type" id="customer_type" class="form-select border bg-light py-2 fw-bold outline-input" onchange="calculateAll()">
                                 <option value="Biasa">Umum / Biasa</option>
                                 {{-- PROTEKSI ROLE: Hanya Admin/Owner yang bisa pilih Reseller --}}
                                 @if(in_array(Auth::user()->role, ['admin', 'owner']))
@@ -51,10 +51,10 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label text-muted small fw-bold">TARGET SELESAI</label>
-                            <div class="input-group">
-                                <input type="date" name="target_date" class="form-control border-0 bg-light py-2" value="{{ date('Y-m-d') }}">
-                                <input type="time" name="target_time" class="form-control border-0 bg-light py-2" value="17:00">
+                            <label class="form-label text-dark small fw-bold">TARGET SELESAI</label>
+                            <div class="input-group outline-input rounded-2 overflow-hidden">
+                                <input type="date" name="target_date" class="form-control border-0 bg-light py-2 fw-medium" value="{{ date('Y-m-d') }}">
+                                <input type="time" name="target_time" class="form-control border-0 bg-light py-2 fw-medium border-start" value="17:00">
                             </div>
                         </div>
                     </div>
@@ -62,34 +62,33 @@
             </div>
 
             <div class="col-12">
-                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card border shadow-sm rounded-4 overflow-hidden" style="border-color: #cbd5e1;">
                     <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
-                        <h6 class="fw-bold m-0 text-dark">Rincian Pekerjaan</h6>
-                        <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold shadow-sm" onclick="addRow()">
+                        <h6 class="fw-bold m-0 text-dark"><i class="bi bi-cart-plus-fill text-primary me-2"></i>Rincian Pekerjaan</h6>
+                        <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold shadow-sm border border-primary" onclick="addRow()">
                             <i class="bi bi-plus-lg me-1"></i> Tambah Item
                         </button>
                     </div>
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-hover align-middle mb-0" id="orderTable">
-                                <thead class="bg-light">
-                                    <tr style="font-size: 11px;" class="text-uppercase text-muted">
-                                        <th class="ps-4 py-3">Produk & Bahan</th>
-                                        <th>Ukuran (cm)</th>
-                                        <th>Finishing</th>
-                                        <th>Keterangan</th>
-                                        <th width="70" class="text-center">Qty</th>
-                                        <th class="text-end pe-4" width="160">Subtotal</th>
-                                        <th width="50"></th>
+                                <thead class="bg-light border-bottom">
+                                    <tr style="font-size: 11px;" class="text-uppercase text-dark fw-bold">
+                                        <th class="ps-4 py-3 border-0">Produk & Bahan</th>
+                                        <th class="border-0">Ukuran (cm)</th>
+                                        <th class="border-0">Finishing</th>
+                                        <th class="border-0">Keterangan</th>
+                                        <th width="80" class="text-center border-0">Qty</th>
+                                        <th class="text-end pe-4 border-0" width="180">Subtotal</th>
+                                        <th width="50" class="border-0"></th>
                                     </tr>
                                 </thead>
                                 <tbody id="itemBody">
-                                    <tr class="item-row">
-                                        <td class="ps-4">
-                                            <select name="items[0][category_id]" class="form-select form-select-sm border-0 bg-light category-select" onchange="handleCategoryChange(this)" required>
+                                    <tr class="item-row border-bottom border-light">
+                                        <td class="ps-4 py-3">
+                                            <select name="items[0][category_id]" class="form-select form-select-sm border fw-bold outline-input category-select" onchange="handleCategoryChange(this)" required>
                                                 <option value="" disabled selected>-- Pilih Produk --</option>
                                                 @foreach($categories as $cat)
-                                                    {{-- HELMI: Perhatikan data-reseller di bawah ini --}}
                                                     <option value="{{ $cat->id }}" 
                                                             data-price="{{ $cat->price }}" 
                                                             data-reseller="{{ $cat->price_reseller ?? $cat->price }}" 
@@ -100,23 +99,23 @@
                                                 @endforeach
                                             </select>
                                             <input type="hidden" name="items[0][material]" class="material-name">
-                                            <div class="mt-1 d-flex gap-1">
-                                                <select name="items[0][service_type]" class="form-select form-select-xs border-0 bg-light service-select" style="font-size: 10px;" onchange="calculateAll()">
+                                            <div class="mt-2 d-flex gap-1">
+                                                <select name="items[0][service_type]" class="form-select form-select-xs border bg-light service-select outline-input" style="font-size: 10px; width: 110px;" onchange="calculateAll()">
                                                     <option value="Reguler">Reguler</option>
                                                     <option value="Kilat">Kilat (+5rb)</option>
                                                 </select>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="input-group input-group-sm dimension-area" style="max-width: 130px;">
-                                                <input type="number" name="items[0][width]" class="form-control border-0 bg-light text-center width-input" placeholder="P" oninput="calculateAll()">
-                                                <span class="input-group-text border-0 bg-transparent px-1">x</span>
-                                                <input type="number" name="items[0][height]" class="form-control border-0 bg-light text-center height-input" placeholder="L" oninput="calculateAll()">
+                                            <div class="input-group input-group-sm dimension-area outline-input rounded-2 overflow-hidden shadow-sm" style="max-width: 140px;">
+                                                <input type="number" name="items[0][width]" class="form-control border-0 text-center width-input fw-bold" placeholder="P" oninput="calculateAll()">
+                                                <span class="input-group-text border-0 bg-light px-2 text-muted fw-bold">x</span>
+                                                <input type="number" name="items[0][height]" class="form-control border-0 text-center height-input fw-bold" placeholder="L" oninput="calculateAll()">
                                             </div>
-                                            <small class="text-muted unit-label" style="font-size: 9px;">per m²</small>
+                                            <small class="text-muted unit-label fw-bold mt-1 d-block" style="font-size: 10px;">per m²</small>
                                         </td>
                                         <td>
-                                            <select name="items[0][finishing]" class="form-select form-select-sm border-0 bg-light finishing-select">
+                                            <select name="items[0][finishing]" class="form-select form-select-sm border fw-medium outline-input finishing-select">
                                                 <option value="Tanpa Finishing">Tanpa Finishing</option>
                                                 <option value="Lipat Mata Ayam">Mata Ayam</option>
                                                 <option value="Sela / Kolong">Sela / Kolong</option>
@@ -125,13 +124,13 @@
                                             </select>
                                         </td>
                                         <td>
-                                            <input type="text" name="items[0][description]" class="form-control form-control-sm border-0 bg-light" placeholder="Judul desain...">
+                                            <input type="text" name="items[0][description]" class="form-control form-control-sm border fw-medium outline-input" placeholder="Judul desain...">
                                         </td>
                                         <td>
-                                            <input type="number" name="items[0][quantity]" class="form-control form-control-sm border-0 bg-light text-center qty-input" value="1" min="1" oninput="calculateAll()">
+                                            <input type="number" name="items[0][quantity]" class="form-control form-control-sm border text-center qty-input fw-bold outline-input" value="1" min="1" oninput="calculateAll()">
                                         </td>
                                         <td class="text-end pe-4">
-                                            <input type="number" name="items[0][subtotal_raw]" class="form-control form-control-sm border-0 bg-light text-end fw-bold text-primary subtotal-item" readonly>
+                                            <input type="text" name="items[0][subtotal_raw]" class="form-control form-control-sm border-0 bg-primary bg-opacity-10 text-end fw-bold text-primary subtotal-item border border-primary border-opacity-25" readonly>
                                         </td>
                                         <td></td>
                                     </tr>
@@ -143,34 +142,34 @@
             </div>
 
             <div class="col-12">
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+                <div class="card border shadow-sm rounded-4 p-4 mb-5" style="border-color: #cbd5e1;">
                     <div class="row g-4 align-items-center">
                         <div class="col-md-3">
-                            <label class="text-muted small fw-bold mb-2">BIAYA DESAIN</label>
-                            <div class="input-group shadow-sm rounded-3 overflow-hidden border">
-                                <span class="input-group-text border-0 bg-white text-muted">Rp</span>
-                                <input type="number" name="design_fee" id="design_fee" class="form-control border-0 py-2" value="0" oninput="calculateAll()">
+                            <label class="text-dark small fw-bold mb-2">BIAYA DESAIN</label>
+                            <div class="input-group shadow-sm rounded-3 overflow-hidden outline-input">
+                                <span class="input-group-text border-0 bg-light text-muted fw-bold">Rp</span>
+                                <input type="number" name="design_fee" id="design_fee" class="form-control border-0 py-2 fw-bold" value="0" oninput="calculateAll()">
                             </div>
                         </div>
 
                         <div class="col-md-3">
-                            <label class="text-primary small fw-bold mb-2">SUDAH DIBAYAR (DP)</label>
-                            <div class="input-group shadow-sm rounded-3 overflow-hidden border">
-                                <span class="input-group-text border-0 bg-success text-white">Rp</span>
+                            <label class="text-success small fw-bold mb-2">SUDAH DIBAYAR (DP)</label>
+                            <div class="input-group shadow-sm rounded-3 overflow-hidden outline-input border-success">
+                                <span class="input-group-text border-0 bg-success text-white fw-bold">Rp</span>
                                 <input type="number" name="dp_amount" id="dp_amount" class="form-control border-0 py-2 fw-bold" value="0" oninput="calculateAll()">
                             </div>
                         </div>
 
                         <div class="col-md-6">
-                            <div class="p-3 bg-light rounded-4 border-start border-primary border-4 shadow-sm">
+                            <div class="p-3 bg-light rounded-4 border-start border-primary shadow-sm border" style="border-left-width: 4px !important;">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <small class="fw-bold text-muted d-block">TOTAL AKHIR:</small>
-                                        <span class="fw-bold fs-5 text-dark" id="display_total">Rp 0</span>
+                                        <small class="fw-bold text-dark d-block">TOTAL AKHIR:</small>
+                                        <span class="fw-bold fs-4 text-primary" id="display_total">Rp 0</span>
                                     </div>
-                                    <div class="col-6 text-end">
+                                    <div class="col-6 text-end border-start">
                                         <small class="fw-bold text-danger d-block">SISA TAGIHAN:</small>
-                                        <h3 class="fw-800 text-danger mb-0" id="display_sisa">Rp 0</h3>
+                                        <h3 class="fw-900 text-danger mb-0" id="display_sisa">Rp 0</h3>
                                     </div>
                                 </div>
                                 <input type="hidden" name="total_price" id="grand_total_raw">
@@ -178,8 +177,8 @@
                         </div>
                     </div>
                     
-                    <div class="mt-4 pt-3 border-top">
-                        <button type="submit" class="btn btn-dark btn-lg w-100 py-3 fw-bold rounded-4 shadow">
+                    <div class="mt-4 pt-4 border-top">
+                        <button type="submit" class="btn btn-dark btn-lg w-100 py-3 fw-bold rounded-pill shadow border">
                             <i class="bi bi-save2 me-2"></i> SIMPAN ORDER & KIRIM WA
                         </button>
                     </div>
@@ -216,10 +215,10 @@ function handleCategoryChange(select) {
 function addRow() {
     let tbody = document.getElementById('itemBody');
     let row = `
-        <tr class="item-row border-top">
-            <td class="ps-4">
-                <select name="items[${rowIndex}][category_id]" class="form-select form-select-sm border-0 bg-light category-select" onchange="handleCategoryChange(this)" required>
-                    <option value="" disabled selected>-- Pilih --</option>
+        <tr class="item-row border-top border-light">
+            <td class="ps-4 py-3">
+                <select name="items[${rowIndex}][category_id]" class="form-select form-select-sm border fw-bold outline-input category-select" onchange="handleCategoryChange(this)" required>
+                    <option value="" disabled selected>-- Pilih Produk --</option>
                     @foreach($categories as $cat)
                         <option value="{{ $cat->id }}" 
                                 data-price="{{ $cat->price }}" 
@@ -231,23 +230,23 @@ function addRow() {
                     @endforeach
                 </select>
                 <input type="hidden" name="items[${rowIndex}][material]" class="material-name">
-                <div class="mt-1 d-flex gap-1">
-                    <select name="items[${rowIndex}][service_type]" class="form-select form-select-xs border-0 bg-light service-select" style="font-size: 10px;" onchange="calculateAll()">
+                <div class="mt-2 d-flex gap-1">
+                    <select name="items[${rowIndex}][service_type]" class="form-select form-select-xs border bg-light service-select outline-input" style="font-size: 10px; width: 110px;" onchange="calculateAll()">
                         <option value="Reguler">Reguler</option>
                         <option value="Kilat">Kilat (+5rb)</option>
                     </select>
                 </div>
             </td>
             <td>
-                <div class="input-group input-group-sm dimension-area" style="max-width: 130px;">
-                    <input type="number" name="items[${rowIndex}][width]" class="form-control border-0 bg-light text-center width-input" placeholder="P" oninput="calculateAll()">
-                    <span class="input-group-text border-0 bg-transparent px-1">x</span>
-                    <input type="number" name="items[${rowIndex}][height]" class="form-control border-0 bg-light text-center height-input" placeholder="L" oninput="calculateAll()">
+                <div class="input-group input-group-sm dimension-area outline-input rounded-2 overflow-hidden shadow-sm" style="max-width: 140px;">
+                    <input type="number" name="items[${rowIndex}][width]" class="form-control border-0 text-center width-input fw-bold" placeholder="P" oninput="calculateAll()">
+                    <span class="input-group-text border-0 bg-light px-2 text-muted fw-bold">x</span>
+                    <input type="number" name="items[${rowIndex}][height]" class="form-control border-0 text-center height-input fw-bold" placeholder="L" oninput="calculateAll()">
                 </div>
-                <small class="text-muted unit-label" style="font-size: 9px;">per m²</small>
+                <small class="text-muted unit-label fw-bold mt-1 d-block" style="font-size: 10px;">per m²</small>
             </td>
             <td>
-                <select name="items[${rowIndex}][finishing]" class="form-select form-select-sm border-0 bg-light finishing-select">
+                <select name="items[${rowIndex}][finishing]" class="form-select form-select-sm border fw-medium outline-input finishing-select">
                     <option value="Tanpa Finishing">Tanpa Finishing</option>
                     <option value="Lipat Mata Ayam">Mata Ayam</option>
                     <option value="Sela / Kolong">Sela / Kolong</option>
@@ -255,10 +254,10 @@ function addRow() {
                     <option value="Lebihan Bahan">Lebihan Bahan</option>
                 </select>
             </td>
-            <td><input type="text" name="items[${rowIndex}][description]" class="form-control form-control-sm border-0 bg-light" placeholder="..."></td>
-            <td><input type="number" name="items[${rowIndex}][quantity]" class="form-control form-control-sm border-0 bg-light text-center qty-input" value="1" min="1" oninput="calculateAll()"></td>
-            <td class="text-end pe-4"><input type="number" name="items[${rowIndex}][subtotal_raw]" class="form-control form-control-sm border-0 bg-light text-end fw-bold text-primary subtotal-item" readonly></td>
-            <td class="text-center"><button type="button" class="btn btn-link text-danger p-0" onclick="this.closest('tr').remove(); calculateAll();"><i class="bi bi-trash3-fill"></i></button></td>
+            <td><input type="text" name="items[${rowIndex}][description]" class="form-control form-control-sm border fw-medium outline-input" placeholder="..."></td>
+            <td><input type="number" name="items[${rowIndex}][quantity]" class="form-control form-control-sm border text-center qty-input fw-bold outline-input" value="1" min="1" oninput="calculateAll()"></td>
+            <td class="text-end pe-4"><input type="text" name="items[${rowIndex}][subtotal_raw]" class="form-control form-control-sm border-0 bg-primary bg-opacity-10 text-end fw-bold text-primary subtotal-item border border-primary border-opacity-25" readonly></td>
+            <td class="text-center"><button type="button" class="btn btn-outline-danger btn-sm border fw-bold" onclick="this.closest('tr').remove(); calculateAll();"><i class="bi bi-trash3-fill"></i></button></td>
         </tr>`;
     tbody.insertAdjacentHTML('beforeend', row);
     rowIndex++;
@@ -302,7 +301,7 @@ function calculateAll() {
             subtotal = Math.round(pricePerUnit * qty);
         }
 
-        row.querySelector('.subtotal-item').value = subtotal;
+        row.querySelector('.subtotal-item').value = subtotal; // Tampil raw di input
         totalItems += subtotal;
     });
 
@@ -320,12 +319,29 @@ function copyToClipboard(text) {
 </script>
 
 <style>
+    /* Styling Outline */
+    .outline-input {
+        border: 1px solid #cbd5e1 !important;
+        transition: all 0.3s ease;
+    }
+    .outline-input:focus {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15) !important;
+        background-color: #ffffff !important;
+    }
+    .input-group.outline-input {
+        border: 1px solid #cbd5e1 !important;
+    }
+    .input-group.outline-input:focus-within {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15) !important;
+        background-color: #ffffff !important;
+    }
+    
     .form-control:focus, .form-select:focus {
         box-shadow: none;
-        background-color: #f0f4f8 !important;
-        border: 1px solid #0d6efd !important;
     }
-    .fw-800 { font-weight: 800; }
-    .form-select-xs { padding: 0.1rem 0.5rem; height: 22px; width: auto; }
+    .fw-900 { font-weight: 900; }
+    .form-select-xs { padding: 0.1rem 0.5rem; height: 26px; }
 </style>
 @endsection

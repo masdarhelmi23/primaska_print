@@ -5,12 +5,12 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h3 class="fw-bold mb-1 text-dark">Monitor Meja Produksi</h3>
-            <p class="badge bg-light text-dark border ms-2">Tips: Klik 2x pada baris untuk detail</span></p>
+            <p class="badge bg-light text-secondary border ms-2 shadow-sm fw-normal">Tips: Klik 2x pada baris untuk detail</p>
         </div>
         
         <form action="{{ route('admin.produksi') }}" method="GET" class="d-flex gap-2" id="filterForm">
             <div class="input-group input-group-sm shadow-sm" style="width: 160px;">
-                <span class="input-group-text bg-white border-0"><i class="bi bi-aspect-ratio"></i></span>
+                <span class="input-group-text bg-white border-0 text-primary"><i class="bi bi-aspect-ratio"></i></span>
                 <input type="number" name="filter_ukuran" class="form-control border-0" placeholder="Ukuran (cm)" value="{{ request('filter_ukuran') }}">
             </div>
 
@@ -20,7 +20,7 @@
                 <option value="Selesai" {{ request('status_filter') == 'Selesai' ? 'selected' : '' }}>Selesai</option>
             </select>
 
-            <button type="submit" class="btn btn-sm btn-primary px-3 rounded-3">Cari</button>
+            <button type="submit" class="btn btn-sm btn-primary px-3 rounded-3 shadow-sm">Cari</button>
             
             @if(request('filter_ukuran') || (request('status_filter') && request('status_filter') != 'Sedang Dicetak'))
                 <a href="{{ route('admin.produksi') }}" class="btn btn-sm btn-light border shadow-sm rounded-3">Reset</a>
@@ -31,25 +31,25 @@
     <div class="row g-3 mb-4">
         <div class="col-md-3">
             <div class="card border-0 shadow-sm p-3 bg-dark text-white rounded-4 h-100">
-                <small class="opacity-75">Total Pesanan</small>
+                <small class="opacity-75 text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Total Pesanan</small>
                 <h2 class="fw-bold m-0" id="stat-total">{{ \App\Models\Order::count() }}</h2>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card border-0 shadow-sm p-3 bg-primary text-white rounded-4 h-100">
-                <small class="opacity-75">Dalam Produksi</small>
+                <small class="opacity-75 text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Dalam Produksi</small>
                 <h2 class="fw-bold m-0" id="stat-proses">{{ \App\Models\Order::whereIn('status', ['Proses Desain', 'Sedang Dicetak', 'Menunggu Konfirmasi'])->count() }}</h2>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card border-0 shadow-sm p-3 bg-success text-white rounded-4 h-100">
-                <small class="opacity-75">Siap Diambil</small>
+                <small class="opacity-75 text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Siap Diambil</small>
                 <h2 class="fw-bold m-0" id="stat-siap">{{ \App\Models\Order::where('status', 'Bisa Diambil')->count() }}</h2>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm p-3 bg-info text-white rounded-4 h-100" style="background-color: #05b171 !important;">
-                <small class="opacity-75">Selesai/Diambil</small>
+            <div class="card border-0 shadow-sm p-3 text-white rounded-4 h-100" style="background-color: #05b171 !important;">
+                <small class="opacity-75 text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Selesai/Diambil</small>
                 <h2 class="fw-bold m-0" id="stat-selesai">{{ \App\Models\Order::where('status', 'Selesai')->count() }}</h2>
             </div>
         </div>
@@ -70,58 +70,66 @@
                             <th class="text-center pe-4">Aksi Akhir</th>
                         </tr>
                     </thead>
-                    <tbody style="font-size: 13px;">
+                    <tbody style="font-size: 13.5px;">
                         @forelse($orders as $order)
                         @php
                             $target = \Carbon\Carbon::parse($order->target_time);
                             $isLate = $target->isPast() && !in_array($order->status, ['Bisa Diambil', 'Selesai']);
                             
                             $badgeColor = 'warning';
-                            if($order->status == 'Bisa Diambil') $badgeColor = 'primary';
-                            if($order->status == 'Selesai') $badgeColor = 'success';
+                            $textColor = 'text-dark';
+                            
+                            if($order->status == 'Bisa Diambil') {
+                                $badgeColor = 'primary';
+                                $textColor = 'text-white';
+                            }
+                            if($order->status == 'Selesai') {
+                                $badgeColor = 'success';
+                                $textColor = 'text-white';
+                            }
                         @endphp
                         <tr id="row-{{ $order->id }}" 
-                            class="{{ $order->is_printed ? 'bg-light' : '' }} {{ $isLate ? 'table-danger' : '' }} transition-row clickable-row"
+                            class="{{ $order->is_printed ? 'bg-light' : '' }} {{ $isLate ? 'table-danger border-danger' : 'border-bottom' }} transition-row clickable-row"
                             ondblclick="showDetailProduksi({{ json_encode($order) }})"
                             title="Klik 2x untuk detail rincian"
                             style="cursor: pointer;">
                             
                             <td class="ps-4">
                                 <div class="form-check d-flex justify-content-center">
-                                    <input class="form-check-input border-primary shadow-none" type="checkbox" 
-                                           style="width: 24px; height: 24px; cursor: pointer;"
+                                    <input class="form-check-input shadow-sm border-secondary" type="checkbox" 
+                                           style="width: 20px; height: 20px; cursor: pointer;"
                                            onchange="updatePrintedStatus({{ $order->id }}, this.checked)"
                                            {{ $order->is_printed ? 'checked' : '' }}>
                                 </div>
                             </td>
                             <td>
-                                <div class="fw-bold {{ $isLate ? 'text-danger' : 'text-dark' }}">
+                                <div class="fw-bold fs-6 {{ $isLate ? 'text-danger' : 'text-dark' }}">
                                     {{ $target->format('H:i') }}
                                 </div>
-                                <small class="text-muted">{{ $target->format('d M') }}</small>
+                                <small class="{{ $isLate ? 'text-danger opacity-75' : 'text-muted' }}">{{ $target->format('d M') }}</small>
                             </td>
                             <td>
-                                <div class="fw-bold">#{{ $order->order_id }}</div>
-                                <div class="text-muted" style="font-size: 12px;">{{ $order->customer_name }}</div>
+                                <div class="fw-bold text-dark fs-6">#{{ $order->order_id }}</div>
+                                <div class="text-secondary" style="font-size: 12px;">{{ $order->customer_name }}</div>
                             </td>
                             <td>
                                 <div class="mb-1">
-                                    <span class="fw-bold text-dark">{{ $order->material }}</span>
-                                    <span class="badge bg-primary bg-opacity-10 text-primary ms-1" style="font-size: 10px;">{{ $order->quantity }} pcs</span>
+                                    <span class="fw-medium text-dark">{{ $order->material }}</span>
+                                    <span class="badge bg-primary text-white ms-1 shadow-sm fw-normal" style="font-size: 10px;">{{ $order->quantity }} pcs</span>
                                 </div>
                                 <div class="mb-1">
-                                    <span class="badge bg-warning text-dark border border-warning px-2 py-1" style="font-size: 11px;">
+                                    <span class="badge bg-warning text-dark border border-warning px-2 py-1 shadow-sm fw-medium" style="font-size: 10px;">
                                         <i class="bi bi-scissors me-1"></i> {{ strtoupper($order->finishing ?? 'Tanpa Finishing') }}
                                     </span>
                                 </div>
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-white text-dark border px-2 py-1 fw-normal">
+                                <span class="badge bg-white text-dark border shadow-sm px-2 py-1 fw-medium" style="font-size: 12px;">
                                     {{ $order->width }}x{{ $order->height }} cm
                                 </span>
                             </td>
                             <td class="text-center">
-                                <span id="badge-status-{{ $order->id }}" class="badge bg-{{ $badgeColor }} bg-opacity-10 text-{{ $badgeColor }} px-3 border border-{{ $badgeColor }}">
+                                <span id="badge-status-{{ $order->id }}" class="badge bg-{{ $badgeColor }} {{ $textColor }} px-3 py-2 shadow-sm border border-{{ $badgeColor }} fw-medium">
                                     {{ $order->status }}
                                 </span>
                             </td>
@@ -135,7 +143,7 @@
                                         Tandai Selesai
                                     </button>
                                 @else
-                                    <span class="text-muted small fw-bold"><i class="bi bi-check2-all"></i> Sudah Diambil</span>
+                                    <span class="text-muted small fw-medium"><i class="bi bi-check2-all fs-5 text-success align-middle"></i> Sudah Diambil</span>
                                 @endif
                             </td>
                         </tr>
@@ -153,6 +161,7 @@
     </div>
 </div>
 
+{{-- MODAL DETAIL --}}
 <div class="modal fade" id="modalDetailProduksi" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4">
@@ -164,52 +173,52 @@
                 <div class="row">
                     <div class="col-md-5 mb-3">
                         <label class="small text-muted mb-2 d-block">Preview Desain:</label>
-                        <div class="rounded-3 border overflow-hidden bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                        <div class="rounded-3 border overflow-hidden bg-light d-flex align-items-center justify-content-center shadow-sm" style="height: 250px;">
                             <img id="detailImage" src="" class="img-fluid" style="max-height: 100%; object-fit: contain;" onerror="this.src='/img/no-image.png'">
                         </div>
                         <div class="mt-3">
-                            <a id="detailDownload" href="" class="btn btn-outline-dark btn-sm w-100 rounded-pill" target="_blank">
+                            <a id="detailDownload" href="" class="btn btn-outline-dark btn-sm w-100 rounded-pill shadow-sm" target="_blank">
                                 <i class="bi bi-download me-2"></i>Download File Desain
                             </a>
                         </div>
                     </div>
                     <div class="col-md-7">
-                        <div class="card border-0 bg-light rounded-3 p-3 mb-3">
+                        <div class="card border-0 bg-light rounded-3 p-3 mb-3 shadow-sm">
                             <h6 class="fw-bold border-bottom pb-2 mb-3">Informasi Pesanan</h6>
                             <div class="row g-2">
                                 <div class="col-6">
                                     <small class="text-muted d-block">Pelanggan:</small>
-                                    <span id="detailCustomer" class="fw-bold text-dark">-</span>
+                                    <span id="detailCustomer" class="fw-medium text-dark fs-6">-</span>
                                 </div>
                                 <div class="col-6">
                                     <small class="text-muted d-block">Status Pembayaran:</small>
-                                    <span id="detailPayment" class="badge rounded-pill">-</span>
+                                    <span id="detailPayment" class="badge rounded-pill shadow-sm fw-medium">-</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="card border-0 bg-light rounded-3 p-3">
+                        <div class="card border-0 bg-light rounded-3 p-3 shadow-sm">
                             <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary">Spesifikasi Cetak</h6>
                             <div class="row g-3">
                                 <div class="col-6">
                                     <small class="text-muted d-block">Bahan:</small>
-                                    <span id="detailMaterial" class="fw-bold fs-5">-</span>
+                                    <span id="detailMaterial" class="fw-medium fs-5 text-dark">-</span>
                                 </div>
                                 <div class="col-6">
                                     <small class="text-muted d-block">Ukuran:</small>
-                                    <span id="detailSize" class="fw-bold fs-5 text-danger">-</span>
+                                    <span id="detailSize" class="fw-medium fs-5 text-danger">-</span>
                                 </div>
                                 <div class="col-6">
                                     <small class="text-muted d-block">Finishing:</small>
-                                    <span id="detailFinishing" class="badge bg-warning text-dark fs-6">-</span>
+                                    <span id="detailFinishing" class="badge bg-warning text-dark fs-6 shadow-sm border border-warning fw-medium">-</span>
                                 </div>
                                 <div class="col-6">
                                     <small class="text-muted d-block">Jumlah:</small>
-                                    <span id="detailQty" class="fw-bold fs-5">-</span>
+                                    <span id="detailQty" class="fw-medium fs-5 text-dark">-</span>
                                 </div>
                                 <div class="col-12 mt-3 pt-2 border-top">
                                     <small class="text-muted d-block">Catatan Produksi:</small>
-                                    <p id="detailNote" class="text-dark font-monospace small bg-white p-2 rounded border">-</p>
+                                    <p id="detailNote" class="text-dark font-monospace small bg-white p-2 rounded border shadow-sm">-</p>
                                 </div>
                             </div>
                         </div>
@@ -217,16 +226,19 @@
                 </div>
             </div>
             <div class="modal-footer border-0 pt-0">
-                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+                <button type="button" class="btn btn-secondary rounded-pill px-4 shadow-sm" data-bs-dismiss="modal">Tutup</button>
             </div>
         </div>
     </div>
 </div>
 
 <style>
-    .transition-row { transition: all 0.5s ease; }
+    .transition-row { transition: all 0.3s ease; }
     .row-fade-out { opacity: 0; transform: translateX(20px); }
     .clickable-row:hover { background-color: rgba(13, 110, 253, 0.05) !important; }
+    
+    /* Memperbaiki tampilan tabel saat telat (danger) agar lebih soft dan elegan */
+    .table-danger td { background-color: #fff0f1 !important; }
 </style>
 @endsection
 
@@ -247,7 +259,7 @@
         // Set Payment Badge
         const payBadge = document.getElementById('detailPayment');
         payBadge.innerText = (order.payment_status || 'Belum Lunas').toUpperCase();
-        payBadge.className = 'badge rounded-pill ' + (order.payment_status === 'settlement' ? 'bg-success' : 'bg-danger');
+        payBadge.className = 'badge rounded-pill shadow-sm fw-medium ' + (order.payment_status === 'settlement' ? 'bg-success text-white' : 'bg-danger text-white');
 
         // Set Preview Gambar
         const imgPath = order.file_desain ? '/uploads/designs/' + order.file_desain : '/img/no-image.png';
@@ -298,10 +310,14 @@
                 } else {
                     const badge = document.getElementById('badge-status-' + orderId);
                     badge.innerText = data.new_status;
-                    if (data.new_status === 'Bisa Diambil') {
+                    
+                    // Update warna badge secara live
+                    if(data.new_status === 'Bisa Diambil') {
+                        badge.className = 'badge bg-primary text-white px-3 py-2 shadow-sm border border-primary fw-medium';
                         btnContainer.innerHTML = `<button type="button" onclick="updateStatusProduction(${orderId}, 'Selesai')" class="btn btn-sm btn-success px-3 rounded-pill shadow-sm">Tandai Selesai</button>`;
-                    } else {
-                        btnContainer.innerHTML = `<span class="text-muted small fw-bold"><i class="bi bi-check2-all"></i> Sudah Diambil</span>`;
+                    } else if (data.new_status === 'Selesai') {
+                        badge.className = 'badge bg-success text-white px-3 py-2 shadow-sm border border-success fw-medium';
+                        btnContainer.innerHTML = `<span class="text-muted small fw-medium"><i class="bi bi-check2-all fs-5 text-success align-middle"></i> Sudah Diambil</span>`;
                     }
                 }
 

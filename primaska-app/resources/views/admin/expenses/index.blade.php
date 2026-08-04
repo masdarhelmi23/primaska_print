@@ -9,7 +9,7 @@
         </div>
 
         <form action="{{ route('expenses.index') }}" method="GET" class="d-flex gap-2">
-            <select name="month_filter" class="form-select shadow-sm border-0 px-3" onchange="this.form.submit()" style="border-radius: 12px; min-width: 140px;">
+            <select name="month_filter" class="form-select shadow-sm px-3 fw-medium" onchange="this.form.submit()" style="border-radius: 12px; min-width: 140px;">
                 <option value="">Semua Bulan</option>
                 @php
                     $bulanArr = [
@@ -22,7 +22,7 @@
                 @endforeach
             </select>
 
-            <select name="year_filter" class="form-select shadow-sm border-0 px-3" onchange="this.form.submit()" style="border-radius: 12px;">
+            <select name="year_filter" class="form-select shadow-sm px-3 fw-medium" onchange="this.form.submit()" style="border-radius: 12px;">
                 @for($y = date('Y'); $y >= 2024; $y--)
                     <option value="{{ $y }}" {{ request('year_filter', date('Y')) == $y ? 'selected' : '' }}>{{ $y }}</option>
                 @endfor
@@ -32,23 +32,23 @@
 
     <div class="row">
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4">
-                <h5 class="fw-bold mb-3">Tambah Pengeluaran</h5>
+            <div class="card shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold mb-4 border-bottom pb-3">Tambah Pengeluaran</h5>
                 <form action="{{ route('expenses.store') }}" method="POST">
                     @csrf
                     <div class="mb-3">
-                        <label class="small text-muted fw-bold">Tanggal</label>
-                        <input type="date" name="expense_date" class="form-control" value="{{ date('Y-m-d') }}" required style="border-radius: 10px;">
+                        <label class="small text-dark fw-bold mb-1">Tanggal</label>
+                        <input type="date" name="expense_date" class="form-control fw-medium" value="{{ date('Y-m-d') }}" required style="border-radius: 10px;">
                     </div>
                     <div class="mb-3">
-                        <label class="small text-muted fw-bold">Nominal (Rp)</label>
-                        <input type="number" name="amount" class="form-control" placeholder="Contoh: 50000" required style="border-radius: 10px;">
+                        <label class="small text-dark fw-bold mb-1">Nominal (Rp)</label>
+                        <input type="number" name="amount" class="form-control fw-medium" placeholder="Contoh: 50000" required style="border-radius: 10px;">
                     </div>
-                    <div class="mb-3">
-                        <label class="small text-muted fw-bold">Keterangan</label>
-                        <textarea name="description" class="form-control" rows="3" placeholder="Contoh: Beli tinta, Bayar Listrik, dll" required style="border-radius: 10px;"></textarea>
+                    <div class="mb-4">
+                        <label class="small text-dark fw-bold mb-1">Keterangan</label>
+                        <textarea name="description" class="form-control fw-medium" rows="3" placeholder="Contoh: Beli tinta, Bayar Listrik, dll" required style="border-radius: 10px;"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold">
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold border-2 shadow-sm py-2">
                         <i class="bi bi-save me-1"></i> Simpan Data
                     </button>
                 </form>
@@ -56,19 +56,19 @@
         </div>
 
         <div class="col-md-8">
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                <div class="card-header bg-white border-0 py-3 ps-4">
-                    <h6 class="fw-bold text-dark m-0">Rincian Pengeluaran Terfilter</h6>
+            <div class="card shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-white py-3 ps-4">
+                    <h6 class="fw-bold text-dark m-0"><i class="bi bi-card-list text-primary me-2"></i> Rincian Pengeluaran Terfilter</h6>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead class="bg-light">
-                                <tr class="text-muted" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">
-                                    <th class="ps-4 py-3">TANGGAL</th>
-                                    <th>KETERANGAN</th>
-                                    <th class="text-end">NOMINAL</th>
-                                    <th class="text-center">AKSI</th>
+                            <thead class="bg-light border-bottom border-2">
+                                <tr class="text-dark fw-bold" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">
+                                    <th class="ps-4 py-3 border-0">TANGGAL</th>
+                                    <th class="border-0">KETERANGAN</th>
+                                    <th class="text-end border-0">NOMINAL</th>
+                                    <th class="text-center border-0 pe-4">AKSI</th>
                                 </tr>
                             </thead>
                             <tbody style="font-size: 13px;">
@@ -76,30 +76,30 @@
                                 @forelse($expenses as $ex)
                                 @php $totalPerHalaman += $ex->amount; @endphp
                                 <tr>
-                                    <td class="ps-4 text-muted">{{ date('d/m/Y', strtotime($ex->expense_date)) }}</td>
-                                    <td class="fw-bold">{{ $ex->description }}</td>
-                                    <td class="text-end fw-bold">Rp {{ number_format($ex->amount, 0, ',', '.') }}</td>
-                                    <td class="text-center">
+                                    <td class="ps-4 text-muted fw-medium">{{ date('d/m/Y', strtotime($ex->expense_date)) }}</td>
+                                    <td class="fw-bold text-dark">{{ $ex->description }}</td>
+                                    <td class="text-end fw-bold text-dark">Rp {{ number_format($ex->amount, 0, ',', '.') }}</td>
+                                    <td class="text-center pe-4">
                                         <form action="{{ route('expenses.destroy', $ex->id) }}" method="POST" onsubmit="return confirm('Hapus data pengeluaran ini?')">
                                             @csrf @method('DELETE')
-                                            <button class="btn btn-sm btn-outline-danger border-0"><i class="bi bi-trash"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger border-2 fw-bold"><i class="bi bi-trash"></i></button>
                                         </form>
                                     </td>
                                 </tr>
                                 @empty
                                 <tr>
                                     <td colspan="4" class="text-center py-5 text-muted">
-                                        <i class="bi bi-inbox fs-1 d-block opacity-25"></i>
-                                        Belum ada data pengeluaran di periode ini.
+                                        <i class="bi bi-inbox fs-1 d-block opacity-25 mb-2"></i>
+                                        <span class="fw-medium">Belum ada data pengeluaran di periode ini.</span>
                                     </td>
                                 </tr>
                                 @endforelse
                             </tbody>
                             @if($expenses->count() > 0)
-                            <tfoot class="bg-light fw-bold">
+                            <tfoot class="bg-light fw-bold border-top border-2">
                                 <tr>
-                                    <td colspan="2" class="ps-4">TOTAL TERFILTER</td>
-                                    <td class="text-end text-danger">Rp {{ number_format($totalPerHalaman, 0, ',', '.') }}</td>
+                                    <td colspan="2" class="ps-4 py-3">TOTAL TERFILTER</td>
+                                    <td class="text-end text-danger fs-6 py-3">Rp {{ number_format($totalPerHalaman, 0, ',', '.') }}</td>
                                     <td></td>
                                 </tr>
                             </tfoot>
@@ -113,9 +113,43 @@
 </div>
 
 <style>
-    .card { transition: transform 0.2s; }
-    .card:hover { transform: translateY(-2px); }
-    .form-control:focus { box-shadow: none; border-color: #0d6efd; }
-    .table-hover tbody tr:hover { background-color: rgba(13, 110, 253, 0.02); }
+    /* Outline pada Card diperjelas */
+    .card { 
+        transition: all 0.3s ease; 
+        border: 2px solid rgba(13, 110, 253, 0.2) !important; 
+    }
+    .card:hover { 
+        transform: translateY(-3px); 
+        border-color: rgba(13, 110, 253, 0.5) !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+    }
+    
+    /* Outline pada form input & select diperjelas */
+    .form-control, .form-select { 
+        border: 2px solid #cbd5e1 !important; 
+        background-color: #f8fafc;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus { 
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15) !important; 
+        border-color: #0d6efd !important; 
+    }
+
+    /* Outline pada header card */
+    .card-header {
+        border-bottom: 2px solid rgba(13, 110, 253, 0.1) !important;
+    }
+
+    /* Outline pada baris tabel */
+    .table-hover tbody tr {
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .table-hover tbody tr:last-child {
+        border-bottom: none;
+    }
+    .table-hover tbody tr:hover { 
+        background-color: rgba(13, 110, 253, 0.04); 
+    }
 </style>
 @endsection

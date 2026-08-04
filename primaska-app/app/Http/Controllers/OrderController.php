@@ -24,14 +24,27 @@ class OrderController extends Controller
      */
     public function index(Request $request) 
     {
-        // Mendukung input 'year' atau 'year_filter' agar sinkron dengan Blade kamu
+        // Mendukung input 'year' atau 'year_filter' agar sinkron dengan Blade
         $yearFilter = $request->query('year') ?? $request->query('year_filter') ?? date('Y');
-        $monthFilter = $request->query('month_filter', date('n'));
+        
+        // PERBAIKAN LOGIKA FILTER BULAN
+        if ($request->has('month_filter')) {
+            $monthFilter = $request->query('month_filter');
+            // Jika user memilih "Semua Bulan" yang valuenya 'all' atau string kosong, ubah ke null
+            if ($monthFilter === 'all' || $monthFilter === '') {
+                $monthFilter = null;
+            }
+        } else {
+            // Jika pertama kali buka halaman (belum ada request filter), otomatis set bulan ini
+            $monthFilter = date('n');
+        }
+
         $search = $request->query('search');
 
         $query = Order::query();
         
-        if ($monthFilter !== null && $monthFilter !== '') {
+        // Filter bulan hanya dijalankan jika $monthFilter tidak null
+        if ($monthFilter) {
             $query->whereMonth('created_at', $monthFilter);
         }
         $query->whereYear('created_at', $yearFilter);
@@ -49,6 +62,7 @@ class OrderController extends Controller
             // --- HITUNG PENGELUARAN & MODAL (KHUSUS OWNER) ---
             $totalPengeluaran = Expense::whereYear('expense_date', $yearFilter)
                 ->when($monthFilter, function ($q) use ($monthFilter) {
+                    // Hanya terapkan whereMonth jika $monthFilter ada isinya
                     return $q->whereMonth('expense_date', $monthFilter);
                 })
                 ->sum('amount');
@@ -60,8 +74,8 @@ class OrderController extends Controller
                 'total_omzet'       => $totalOmzet,
                 'jumlah_order'      => $orders->count(),
                 'sisa_tagihan'      => $totalOmzet - $orders->sum('dp_amount'),
-                'total_pengeluaran' => $totalPengeluaran, // Data Modal/Pengeluaran
-                'laba_bersih'       => $labaBersih,       // Data Untung Bersih
+                'total_pengeluaran' => $totalPengeluaran, 
+                'laba_bersih'       => $labaBersih,       
             ];
 
             // Owner biasanya tidak butuh statistik produksi detail di halaman laporan, 
@@ -90,10 +104,31 @@ class OrderController extends Controller
             'siap'    => (clone $query)->where('status', 'Bisa Diambil')->count(),
             'selesai' => (clone $query)->where('status', 'Selesai')->count(), 
         ];
+        $deadlineToday = Order::whereDate('target_time', today())->count();
 
-        // Admin dikirim ke view yang sama, tapi karena rolenya 'admin', 
-        // variabel $finansial tidak akan ada (diatasi dengan logika @if di Blade)
-        return view('admin.index', compact('orders', 'stats', 'monthFilter', 'yearFilter')); 
+        $todayOrders = Order::whereDate('created_at', today())->count();
+
+        $todayIncome = Order::whereDate('created_at', today())->sum('price');
+
+        $statusChart = [
+            Order::where('status', 'Menunggu Konfirmasi')->count(),
+            Order::where('status', 'Pesanan Masuk')->count(),
+            Order::where('status', 'Proses Desain')->count(),
+            Order::where('status', 'Sedang Dicetak')->count(),
+            Order::where('status', 'Bisa Diambil')->count(),
+            Order::where('status', 'Selesai')->count(),
+        ];
+
+        return view('admin.index', compact(
+            'orders',
+            'stats',
+            'monthFilter',
+            'yearFilter',
+            'deadlineToday',
+            'todayOrders',
+            'todayIncome',
+            'statusChart'
+        )); 
     }
 
     /**
@@ -315,9 +350,11 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
         $order->status = $request->status; 
 
+        // --- INI BAGIAN YANG DIPERBAIKI ---
         if ($request->filled('target_time')) {
-            $order->target_time = $request->target_time;
+            $order->target_time = \Carbon\Carbon::parse($request->target_time)->format('Y-m-d H:i:s');
         }
+        // ----------------------------------
 
         if ($order->status == 'Selesai') {
             $order->dp_amount = $order->price + ($order->design_fee ?? 0);
@@ -600,5 +637,18 @@ class OrderController extends Controller
             if (File::exists(public_path($filePath))) File::delete(public_path($filePath));
         }
         return redirect()->back()->with('success', count($request->files_to_delete) . ' file dibersihkan!');
+    }
+    
+    public function bulkDelete(Request $request)
+    {
+        if (Auth::user()->role !== 'admin') {
+            abort(403);
+        }
+
+        Order::whereIn('id', $request->ids)->delete();
+
+        return response()->json([
+            'success' => true
+        ]);
     }
 }

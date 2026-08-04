@@ -14,29 +14,52 @@ class ReportController extends Controller
      */
     public function index(Request $request)
     {
+        // 1. Ambil parameter tahun (default tahun ini)
         $year = $request->query('year', date('Y'));
-        $month = $request->query('month_filter');
+        
+        // Cek jika form filter bulan diklik. Jika belum ada parameter di URL (pertama buka), set ke bulan ini (date('n')).
+        if ($request->has('month_filter')) {
+            $month = $request->query('month_filter');
+        } else {
+            $month = date('n'); 
+        }
 
-        // 1. Base query untuk sinkronisasi filter
+        // Ambil parameter status (dari dropdown filter Blade)
+        $status = $request->query('status_filter');
+
+        // 2. Base query untuk sinkronisasi filter
         $query = Order::whereYear('created_at', $year);
-        if ($month) {
+        
+        // Jalankan filter bulan jika $month tidak kosong string ("")
+        if ($month != '') {
             $query->whereMonth('created_at', $month);
         }
 
-        // 2. STATISTIK UTAMA (KARTU)
-        $totalOmzet = (clone $query)->sum('price');
-        $totalOrder = (clone $query)->distinct('order_id')->count();
-        $totalSisaTagihan = (clone $query)->sum(DB::raw('price - COALESCE(dp_amount, 0)'));
+        // Jalankan filter status jika dipilih
+        if ($status != '') {
+            $query->where('status', $status);
+        }
 
-        // 3. AMBIL DATA UNTUK TABEL DETAIL [INI YANG TADI KURANG]
+        // 3. STATISTIK UTAMA (Dikemas dalam array $finansial agar sesuai dengan Blade)
+        $finansial = [
+            'total_omzet'  => (clone $query)->sum('price'),
+            'jumlah_order' => (clone $query)->distinct('order_id')->count(),
+            'sisa_tagihan' => (clone $query)->sum(DB::raw('price - COALESCE(dp_amount, 0)'))
+        ];
+
+        // 4. AMBIL DATA UNTUK TABEL DETAIL
         $orders = (clone $query)->orderBy('created_at', 'desc')->get();
 
-        // 4. DATA GRAFIK BULANAN
-        $monthlyRevenue = Order::select(
+        // 5. DATA GRAFIK BULANAN (Grafik biasanya menampilkan tren 12 bulan penuh di tahun tersebut)
+        $chartQuery = Order::whereYear('created_at', $year);
+        if ($status != '') {
+            $chartQuery->where('status', $status);
+        }
+
+        $monthlyRevenue = (clone $chartQuery)->select(
             DB::raw('MONTH(created_at) as month'),
             DB::raw('SUM(price) as total')
         )
-        ->whereYear('created_at', $year)
         ->groupBy('month')
         ->orderBy('month')
         ->pluck('total', 'month')
@@ -47,18 +70,16 @@ class ReportController extends Controller
             $chartData[] = $monthlyRevenue[$i] ?? 0;
         }
 
-        // 5. PRODUK TERLARIS
-        $topProducts = Order::select('material', DB::raw('count(*) as total'))
+        // 6. PRODUK TERLARIS (Mengikuti filter bulan & status yang sedang aktif)
+        $topProducts = (clone $query)->select('material', DB::raw('count(*) as total'))
             ->groupBy('material')
             ->orderBy('total', 'desc')
             ->take(5)
             ->get();
 
-        // 6. Kirim semua variabel ke view (Jangan lupa tambahkan 'orders')
+        // 7. Kirim semua variabel ke view
         return view('admin.laporan', compact(
-            'totalOmzet', 
-            'totalOrder', 
-            'totalSisaTagihan', 
+            'finansial', 
             'chartData', 
             'topProducts', 
             'year',
@@ -72,14 +93,28 @@ class ReportController extends Controller
     public function export(Request $request)
     {
         $year = $request->query('year', date('Y'));
-        $month = $request->query('month_filter');
+        
+        // Logika yang sama untuk export
+        if ($request->has('month_filter')) {
+            $month = $request->query('month_filter');
+        } else {
+            $month = date('n');
+        }
 
-        $fileName = 'Laporan_Primaska_' . ($month ? "Bulan_{$month}_" : "") . "Tahun_{$year}.csv";
+        $status = $request->query('status_filter');
+
+        $fileName = 'Laporan_Primaska_' . ($month != '' ? "Bulan_{$month}_" : "Semua_Bulan_") . "Tahun_{$year}.csv";
         
         $query = Order::whereYear('created_at', $year);
-        if ($month) {
+        
+        if ($month != '') {
             $query->whereMonth('created_at', $month);
         }
+
+        if ($status != '') {
+            $query->where('status', $status);
+        }
+
         $orders = $query->orderBy('created_at', 'asc')->get();
 
         $headers = [
@@ -94,6 +129,7 @@ class ReportController extends Controller
 
         $callback = function() use($orders, $columns) {
             $file = fopen('php://output', 'w');
+            // Tambahkan BOM agar bisa dibaca Excel dengan baik (UTF-8)
             fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
             fputcsv($file, $columns, ';'); 
 

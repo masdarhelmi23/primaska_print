@@ -195,7 +195,7 @@
             @if(Auth::user()->role == 'admin')
                 <div class="menu-label">Navigasi Admin</div>
                 <a href="{{ route('admin.index') }}" class="list-group-item list-group-item-action {{ Route::is('admin.index') ? 'active' : '' }}">
-                    <i class="bi bi-grid-1x2-fill me-3"></i>Dashboard
+                    <i class="bi bi-grid-1x2-fill me-3"></i>Pesanan
                 </a>
                 <a href="{{ route('order.create') }}" class="list-group-item list-group-item-action {{ Route::is('order.create') ? 'active' : '' }}">
                     <i class="bi bi-plus-circle-fill me-3"></i>Input Manual

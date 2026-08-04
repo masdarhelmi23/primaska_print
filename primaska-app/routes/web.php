@@ -117,3 +117,6 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::delete('/settings/category/{id}', [OrderController::class, 'destroyCategory'])->name('categories.destroy');
 
 });
+
+Route::post('/admin/orders/bulk-delete', [OrderController::class, 'bulkDelete'])
+    ->name('admin.bulk.delete');
